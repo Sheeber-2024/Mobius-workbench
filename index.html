@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mobius · 模型测试工作台</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 50 36" width="42" fill="none" stroke-width="6">
+          <path
+            d="M25 18C16 3 4 4 4 18s12 15 21 0S46 4 46 18 34 33 25 18"
+            stroke="#12b69c"
+          />
+          <path d="M11 7Q18 5 25 18T39 29" stroke="#84f4d5" /></svg
+        >Mobius <small>模型工作台</small>
+      </div>
+      <div class="row">
+        <button id="historyBtn">运行记录</button
+        ><button id="theme" aria-label="切换明暗主题"></button
+        ><button id="keyBtn">设置密钥</button>
+      </div>
+    </header>
+    <div id="layout">
+      <aside>
+        <nav id="nav"></nav>
+        <a
+          href="https://app.vllm-sr.ai/docs/questions"
+          target="_blank"
+          rel="noreferrer"
+          >官方接口手册 ↗</a
+        >
+      </aside>
+      <main>
+        <div class="between title">
+          <div>
+            <h1 id="name"></h1>
+            <div id="intro"></div>
+          </div>
+        </div>
+        <div class="example-tools">
+          <label for="scene">场景示例</label>
+          <select id="scene"></select>
+          <button id="reset" type="button">载入示例</button>
+        </div>
+        <div class="panels">
+          <section>
+            <div class="bar between">
+              <strong id="config">测试配置</strong
+              ><button id="clear">清空输入</button>
+            </div>
+            <form id="form">
+              <div id="editor"></div>
+              <details id="advanced">
+                <summary>高级设置</summary>
+                <label
+                  ><input type="checkbox" id="soft" />
+                  单题失败时保留其他结果</label
+                ><label
+                  >最长排队时间（毫秒）<input
+                    id="deadline"
+                    type="number"
+                    min="1"
+                    placeholder="使用服务默认值"
+                /></label>
+              </details>
+              <button id="run" type="submit">
+                运行测试 <kbd>⌘ / Ctrl ↵</kbd>
+              </button>
+            </form>
+          </section>
+          <section id="output">
+            <div class="bar between">
+              <div id="tabs">
+                <button data-tab="view">测试结果</button
+                ><button data-tab="req">请求体</button
+                ><button data-tab="res">原始响应</button>
+              </div>
+              <button
+                id="copy"
+                aria-label="复制当前内容"
+                title="复制当前内容"
+              ></button>
+            </div>
+            <div id="result" aria-live="polite"></div>
+            <div id="stats"></div>
+          </section>
+        </div>
+        <footer>
+          <span>vllm-sr/mobius-1-flash　·　9B FP8</span
+          ><span>仅限研究评估。官方可能保存输入和结果，请勿提交敏感信息。</span>
+        </footer>
+      </main>
+    </div>
+    <dialog id="keys">
+      <div class="between">
+        <h2>接口密钥</h2>
+        <button data-close>关闭</button>
+      </div>
+      <p id="keyInfo"></p>
+      <input
+        id="secret"
+        type="password"
+        autocomplete="off"
+        aria-label="接口密钥"
+        placeholder="sk-vsr-…"
+      />
+      <p>
+        新密钥仅在当前页面使用，刷新后失效。密钥只通过本机服务发送给官方接口。
+      </p>
+      <div class="between">
+        <a href="https://app.vllm-sr.ai/keys" target="_blank" rel="noreferrer"
+          >申请或撤销密钥 ↗</a
+        ><button id="save">应用密钥</button>
+      </div>
+    </dialog>
+    <dialog id="logs">
+      <div class="between">
+        <h2>运行记录</h2>
+        <button data-close>关闭</button>
+      </div>
+      <p>
+        仅保留本页最近 10 次成功请求，刷新即清空。选择一条查看当时的输入与结果。
+      </p>
+      <div id="list"></div>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>

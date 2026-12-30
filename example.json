@@ -1,0 +1,54 @@
+{
+  "req": {
+    "model": "vllm-sr/mobius-1-flash",
+    "state": "我上周买的蓝牙耳机今天收到了，左耳完全没有声音。请问可以退货退款吗？",
+    "questions": {
+      "q1": {
+        "type": "choice",
+        "instructions": "这条消息应该转给哪个客服团队？",
+        "criteria": {
+          "售后服务": "退换货、退款、商品故障",
+          "物流配送": "配送进度、包裹丢失",
+          "售前咨询": "商品信息、购买建议",
+          "其他": "不属于以上类别"
+        }
+      }
+    },
+    "options": {
+      "return_meta": true
+    }
+  },
+  "res": {
+    "answers": {
+      "q1": {
+        "type": "choice",
+        "choice": "售后服务",
+        "confidence": 0.9988085396434466,
+        "probabilities": {
+          "售后服务": 0.9991064047325849,
+          "物流配送": 0.00026926416868533004,
+          "售前咨询": 0.00025253321143876004,
+          "其他": 0.0003717978872909424
+        }
+      }
+    },
+    "meta": {
+      "model_id": "vllm-sr/mobius-1-flash",
+      "package": "vllm-sr/mobius-1-flash-FP8",
+      "revision": "1605cd405eba4a812ff7204cc465950428260278",
+      "model_sha256": "aa7065808b41c005b5d6ab6a4d33c8876a3dc06dd0e7da3b7b18621145cd1706",
+      "dtype": "bfloat16",
+      "numerics": "approximate",
+      "engine": "native",
+      "accelerator": "rocm",
+      "device": "rocm:0",
+      "queue_ms": 1.467,
+      "compute_ms": 16.371
+    },
+    "model": "vllm-sr/mobius-1-flash",
+    "usage": {
+      "input_tokens": 165,
+      "output_tokens": 0
+    }
+  }
+}
